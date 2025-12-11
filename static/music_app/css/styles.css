@@ -1,0 +1,27 @@
+body { padding-bottom: 80px; }
+#mini-player { position: fixed; bottom: 0; left: 0; right: 0; background: #f8f9fa; border-top: 1px solid #ddd; padding: 10px; }
+
+/* Playlist list styling */
+.playlist-grid { margin-top: 8px; }
+.playlist-card { border: none; transition: transform .12s ease, box-shadow .12s ease; }
+.playlist-card:hover { transform: translateY(-4px); box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+.playlist-card .card-title a { text-decoration: none; }
+.playlist-card .card-text { min-height: 48px; }
+
+@media (max-width: 576px) {
+	.playlist-card .card-text { min-height: auto; }
+}
+
+/* Upload form styles */
+.upload-card { margin-top: 18px; }
+.upload-card .card-title { font-size: 1.6rem; color: #2c3e50; }
+.upload-card .form-control, .upload-card .custom-file-label { border-radius: 6px; }
+.upload-card .form-group { margin-bottom: 1rem; }
+.upload-card .btn-primary { padding: 10px 22px; }
+
+/* Navbar logout button alignment */
+.navbar-nav .nav-item { display: flex; align-items: center; }
+.navbar-nav .nav-item form { display: inline-block; margin: 0; }
+.navbar-nav .nav-item form .nav-link { padding: 0; cursor: pointer; color: inherit; }
+.navbar-nav .nav-item a.nav-link, .navbar-nav .nav-item form .nav-link { display: inline-block; line-height: 1.25; }
+.navbar-nav .nav-item form .btn-link { color: inherit; text-decoration: none; }

@@ -1,0 +1,56 @@
+{% extends 'music_app/base.html' %}
+
+{% block content %}
+  <div class="playlist-detail" style="max-width: 800px; margin: 40px auto; padding: 20px;">
+    <h2 style="font-size: 2.2rem; margin-bottom: 10px; color: #2c3e50;">{{ playlist.name }}</h2>
+    
+    {% if playlist.description %}
+      <p style="color: #555; font-size: 1.1rem; margin-bottom: 20px;">{{ playlist.description }}</p>
+    {% endif %}
+    
+    <p style="color: #7f8c8d; margin-bottom: 30px;">
+      <strong>Total songs:</strong> {{ playlist.songs.count }}
+    </p>
+
+    {% if playlist.songs.all %}
+      <ul style="list-style: none; padding: 0; margin: 0;">
+        {% for s in playlist.songs.all %}
+          <li style="
+            background: #f8f9fa;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            font-size: 1.1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+          ">
+            <strong>{{ s.title }}</strong>
+            {% if s.artist %} — <span style="color: #666;">{{ s.artist }}</span>{% endif %}
+          </li>
+        {% empty %}
+          <p style="color: #95a5a6; font-style: italic;">No songs in this playlist yet.</p>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p style="color: #95a5a6; font-style: italic;">No songs in this playlist yet.</p>
+    {% endif %}
+
+    <div style="margin-top: 40px;">
+      <a href="{% url 'music_app:index' %}" style="
+        display: inline-block;
+        padding: 10px 20px;
+        background: #3498db;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: bold;
+      ">← Back to Playlists</a>
+      {% if user.is_authenticated and playlist.owner == user %}
+        <form method="post" action="{% url 'music_app:delete_playlist' playlist.pk %}" style="display:inline-block; margin-left:12px;">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger" style="padding:10px 20px; border-radius:6px; font-weight:bold;">Delete Playlist</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

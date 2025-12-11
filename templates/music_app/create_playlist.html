@@ -1,0 +1,13 @@
+{% extends 'music_app/base.html' %}
+
+{% block content %}
+<h2>Create Playlist</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button class="btn btn-primary" type="submit">Create Playlist</button>
+</form>
+
+{% endblock %}

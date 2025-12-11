@@ -1,0 +1,20 @@
+{% extends 'music_app/base.html' %}
+{% block content %}
+<h2>Stats Dashboard</h2>
+<div class="row">
+  <div class="col-12 col-md-6 offset-md-3">
+    <canvas id="genreChart"></canvas>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const genres = {{ genres|safe }};
+  const genreLabels = genres.map(x => x.genre || 'Unknown');
+  const genreData = genres.map(x => x.count);
+  const ctx2 = document.getElementById('genreChart').getContext('2d');
+  new Chart(ctx2, {
+    type: 'pie',
+    data: { labels: genreLabels, datasets: [{ data: genreData }] }
+  });
+</script>
+{% endblock %}

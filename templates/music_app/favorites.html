@@ -1,0 +1,11 @@
+{% extends 'music_app/base.html' %}
+{% block content %}
+<h2>My Favorites</h2>
+<ul class="list-group">
+  {% for s in favorites %}
+    <li class="list-group-item">{{ s.title }} — {{ s.artist }}</li>
+  {% empty %}
+    <li class="list-group-item">No favorites yet</li>
+  {% endfor %}
+</ul>
+{% endblock %}

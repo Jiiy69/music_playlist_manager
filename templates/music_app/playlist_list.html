@@ -1,0 +1,31 @@
+{% extends "music_app/base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Playlists</h2>
+    <a href="{% url 'music_app:create_playlist' %}" class="btn btn-primary">Create New Playlist</a>
+</div>
+
+{% if playlists %}
+    <div class="row playlist-grid">
+        {% for playlist in playlists %}
+            <div class="col-sm-6 col-md-4 mb-4">
+                <div class="card playlist-card h-100 shadow-sm">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title mb-2"><a href="{% url 'music_app:playlist_detail' playlist.pk %}" class="stretched-link text-dark">{{ playlist.name }}</a></h5>
+                        {% if playlist.description %}
+                            <p class="card-text text-muted small mb-2">{{ playlist.description|truncatewords:20 }}</p>
+                        {% endif %}
+                        <div class="mt-auto d-flex justify-content-between align-items-center">
+                            <small class="text-muted">{{ playlist.songs.count }} songs</small>
+                            <small class="text-muted">{{ playlist.created_at|date:'M j, Y' }}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">No playlists yet.</div>
+{% endif %}
+
+{% endblock %}
